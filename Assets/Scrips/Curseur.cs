@@ -21,17 +21,9 @@ public class ZoneCurseur : MonoBehaviour
 /*
 using UnityEngine;
 
+
+
 public class ZoneCurseurExemple : ZoneCurseur
-{
-    [SerializeField] private GameObject target;
-
-    public override void OnTriggered(Curseur cursor)
-    {
-        if (target != null) target.SetActive(!target.activeSelf);
-    }
-}
-
-public class HighlightZone : ZoneCurseur
 {
     private SpriteRenderer _renderer;
     private Color _original;
@@ -42,8 +34,18 @@ public class HighlightZone : ZoneCurseur
         if (_renderer != null) _original = _renderer.color;
     }
 
-    public override void OnCursorEnter(Curseur cursor) => _renderer.color = Color.yellow;
-    public override void OnCursorExit(Curseur cursor)  => _renderer.color = _original;
+    public override void OnCurseurEnter(Curseur cursor)
+    {
+         _renderer.color = Color.yellow;
+    }
+    public override void OnCurseurExit(Curseur cursor)  {
+         _renderer.color = _original;
+    } 
+
+    public override void OnCurseurTrigger(Curseur cursor)
+    {
+        gameObject.SetActive(false);
+    }
 }
 */
 
@@ -53,11 +55,11 @@ public class HighlightZone : ZoneCurseur
 public class Curseur : MonoBehaviour
 {
    
-    Collider2D collider2D;
+    Collider2D col;
 
     void Awake()
     {
-        collider2D = GetComponent<Collider2D>();
+        col = GetComponent<Collider2D>();
     }
 
     /// <summary>Move the cursor horizontally by a delta (e.g. from mouse dx or OSC value).</summary>
@@ -83,7 +85,7 @@ public class Curseur : MonoBehaviour
     public void Trigger()
     {
         Collider2D[] colliders = new Collider2D[16];
-        int count = collider2D.Overlap(new ContactFilter2D().NoFilter(), colliders);
+        int count = col.Overlap(new ContactFilter2D().NoFilter(), colliders);
         
          for (int i = 0; i < count; i++)
         {
